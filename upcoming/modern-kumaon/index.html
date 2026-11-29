@@ -81,25 +81,21 @@
     .gate-card .gate-row{flex-direction:column}
     @media(min-width:420px){.gate-card .gate-row{flex-direction:row}}
     /* playlist */
-    .pl-now{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
-    .pl-btn{width:2.75rem;height:2.75rem;border-radius:9999px;border:0;background:var(--gold);color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
-    .pl-btn.sm{background:rgba(255,255,255,.1);color:#fff;width:2.25rem;height:2.25rem}
-    .pl-btn svg{width:1.1rem;height:1.1rem;fill:currentColor}
-    .pl-title{font-weight:700;flex:1;min-width:0}
-    .pl-sub{display:block;font-size:.75rem;font-weight:500;color:rgba(255,255,255,.5)}
-    .pl-bar{height:4px;background:rgba(255,255,255,.15);border-radius:4px;cursor:pointer;margin-bottom:.4rem;overflow:hidden}
-    .pl-bar i{display:block;height:100%;width:0;background:var(--gold)}
-    .pl-time{display:flex;justify-content:space-between;font-size:.72rem;color:rgba(255,255,255,.5);margin-bottom:1rem}
-    .pl-list{list-style:none;border-top:1px solid rgba(255,255,255,.1)}
-    .pl-list li{display:flex;align-items:center;gap:.8rem;padding:.8rem .25rem;border-bottom:1px solid rgba(255,255,255,.1);cursor:pointer}
-    .pl-list li:hover{background:rgba(255,255,255,.04)}
-    .pl-list li.on{color:var(--gold)}
-    .pl-list .n{font-size:.75rem;font-weight:700;min-width:1.5rem;color:var(--gold)}
     /* image protection */
     body{-webkit-touch-callout:none}
     .prot{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:auto}
     .poster,.tracklist-img{position:relative}
     .poster::after,.tracklist-img::after{content:"";position:absolute;inset:0}
+    /* inline snippet players in tracklist */
+    ol.tracks li{align-items:center}
+    .t-main{flex:1;min-width:0}
+    .t-bar{display:none;height:3px;background:rgba(255,255,255,.15);border-radius:3px;margin-top:.5rem;overflow:hidden;cursor:pointer}
+    .t-bar i{display:block;height:100%;width:0;background:var(--gold)}
+    li.has-snip.on .t-bar{display:block}
+    li.has-snip.on .t-name{color:var(--gold)}
+    .t-play{flex:none;width:2.5rem;height:2.5rem;border-radius:9999px;border:0;background:var(--gold);color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .t-play svg{width:1rem;height:1rem;fill:currentColor}
+    .snip-hint{font-size:.8rem;color:rgba(255,255,255,.5);margin-top:1rem}
   </style>
 </head>
 <body>
@@ -159,36 +155,21 @@
       <div>
         <h2>Tracklist</h2>
         <ol class="tracks">
-          <li><span><span class="t-name">Labra Chori</span><span class="t-prod">Prod. Young Charsi</span></span></li>
-          <li><span><span class="t-name">Popstar ft. Tarun</span><span class="t-prod">Prod. Jai</span></span></li>
-          <li><span><span class="t-name">Oo Suwa ft. Jai</span><span class="t-prod">Prod. Jai</span></span></li>
-          <li><span><span class="t-name">Kay Ko Che ft. Ecstasy</span><span class="t-prod">Prod. Ecstasy</span></span></li>
-          <li><span><span class="t-name">Cheli Please ft. Faraz</span><span class="t-prod">Prod. Faraz</span></span></li>
-          <li><span><span class="t-name">Gham Paani</span><span class="t-prod">Prod. Ecstasy</span></span></li>
-          <li><span><span class="t-name">Madhuli ft. Slay</span><span class="t-prod">Prod. B3nzu</span></span></li>
+          <li><span class="t-main"><span class="t-name">Labra Chori</span><span class="t-prod">Prod. Young Charsi</span></span></li>
+          <li class="has-snip" data-src="/assets/protected/popstar_owggdwrw.mp3"><span class="t-main"><span class="t-name">Popstar ft. Tarun</span><span class="t-prod">Prod. Jai</span><span class="t-bar"><i></i></span></span><button class="t-play" type="button" aria-label="Play snippet of Popstar ft. Tarun"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></li>
+          <li><span class="t-main"><span class="t-name">Oo Suwa ft. Jai</span><span class="t-prod">Prod. Jai</span></span></li>
+          <li><span class="t-main"><span class="t-name">Kay Ko Che ft. Ecstasy</span><span class="t-prod">Prod. Ecstasy</span></span></li>
+          <li><span class="t-main"><span class="t-name">Cheli Please ft. Faraz</span><span class="t-prod">Prod. Faraz</span></span></li>
+          <li class="has-snip" data-src="/assets/protected/shrey-modern-kumaon-gham-pani.mp3"><span class="t-main"><span class="t-name">Gham Paani</span><span class="t-prod">Prod. Ecstasy</span><span class="t-bar"><i></i></span></span><button class="t-play" type="button" aria-label="Play snippet of Gham Paani"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></li>
+          <li><span class="t-main"><span class="t-name">Madhuli ft. Slay</span><span class="t-prod">Prod. B3nzu</span></span></li>
         </ol>
+        <p class="snip-hint">Tap ▶ on a track to hear an exclusive snippet.</p>
+        <audio id="audio" preload="none"></audio>
+        <a href="/upcoming/" class="back">← Back to Upcoming</a>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap" style="max-width:640px">
-      <h2>Listen</h2>
-      <div class="snip">
-        <div class="pl-now">
-          <button class="pl-btn sm" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12L18 6v12z"/></svg></button>
-          <button class="pl-btn" id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="play-ic"><path d="M8 5v14l11-7z"/></svg></button>
-          <button class="pl-btn sm" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></svg></button>
-          <div class="pl-title"><span id="now">—</span><span class="pl-sub">Modern Kumaon · Snippet</span></div>
-        </div>
-        <div class="pl-bar" id="bar"><i id="fill"></i></div>
-        <div class="pl-time"><span id="cur">0:00</span><span id="dur">0:00</span></div>
-        <ul class="pl-list" id="list"></ul>
-        <audio id="audio" preload="none"></audio>
-      </div>
-      <a href="/upcoming/" class="back">← Back to Upcoming</a>
-    </div>
-  </section>
   </div>
 
   <footer>
@@ -197,10 +178,6 @@
   </footer>
 
   <script>
-    var TRACKS = [
-      { title: 'Gham Paani', src: '/assets/protected/shrey-modern-kumaon-gham-pani.mp3' },
-      { title: 'Popstar ft. Tarun', src: '/assets/protected/popstar_owggdwrw.mp3' }
-    ];
     function unlocked() { try { return localStorage.getItem('nlSubscribed') === '1'; } catch (e) { return false; } }
     var $ = function (id) { return document.getElementById(id); };
 
@@ -242,38 +219,31 @@
     var playerReady = false;
     function initPlayer() {
       if (playerReady) return; playerReady = true;
-      var a = $('audio'), idx = 0;
-      var list = $('list');
-      list.innerHTML = TRACKS.map(function (t, i) {
-        return '<li data-i="' + i + '"><span class="n">' + String(i + 1).padStart(2, '0') + '</span><span>' + t.title + '</span></li>';
-      }).join('');
-      function fmt(x) { if (!isFinite(x)) return '0:00'; var m = Math.floor(x / 60), s = Math.floor(x % 60); return m + ':' + String(s).padStart(2, '0'); }
-      function load(i, play) {
-        idx = (i + TRACKS.length) % TRACKS.length;
-        a.src = TRACKS[idx].src; $('now').textContent = TRACKS[idx].title;
-        Array.prototype.forEach.call(list.children, function (li, n) { li.classList.toggle('on', n === idx); });
-        $('fill').style.width = '0'; $('cur').textContent = '0:00'; $('dur').textContent = '0:00';
-        if (play) a.play().catch(function () {});
-      }
-      load(0, false);
-      $('play').onclick = function () { a.paused ? a.play().catch(function () {}) : a.pause(); };
-      $('next').onclick = function () { load(idx + 1, true); };
-      $('prev').onclick = function () { load(idx - 1, true); };
-      list.onclick = function (e) { var li = e.target.closest('li'); if (li) load(+li.dataset.i, true); };
-      a.addEventListener('play', function () { $('play-ic').firstElementChild.setAttribute('d', PAUSE); });
-      a.addEventListener('pause', function () { $('play-ic').firstElementChild.setAttribute('d', PLAY); });
-      a.addEventListener('ended', function () { load(idx + 1, idx + 1 < TRACKS.length); });
-      a.addEventListener('loadedmetadata', function () { $('dur').textContent = fmt(a.duration); });
-      a.addEventListener('timeupdate', function () {
-        $('cur').textContent = fmt(a.currentTime);
-        $('fill').style.width = (a.duration ? a.currentTime / a.duration * 100 : 0) + '%';
+      var a = $('audio'), cur = null;
+      var rows = document.querySelectorAll('ol.tracks li.has-snip');
+      function setIcon(li, playing) { li.querySelector('.t-play path').setAttribute('d', playing ? PAUSE : PLAY); }
+      function reset(li) { li.classList.remove('on'); setIcon(li, false); li.querySelector('.t-bar i').style.width = '0'; }
+      Array.prototype.forEach.call(rows, function (li) {
+        li.querySelector('.t-play').addEventListener('click', function () {
+          if (cur === li) { a.paused ? a.play().catch(function () {}) : a.pause(); return; }
+          if (cur) reset(cur);
+          cur = li; li.classList.add('on');
+          a.src = li.getAttribute('data-src');
+          a.play().catch(function () {});
+        });
+        li.querySelector('.t-bar').addEventListener('click', function (e) {
+          if (cur !== li || !a.duration) return;
+          var r = this.getBoundingClientRect();
+          a.currentTime = (e.clientX - r.left) / r.width * a.duration;
+        });
       });
-      $('bar').onclick = function (e) {
-        var r = this.getBoundingClientRect();
-        if (a.duration) a.currentTime = (e.clientX - r.left) / r.width * a.duration;
-      };
+      a.addEventListener('play', function () { if (cur) setIcon(cur, true); });
+      a.addEventListener('pause', function () { if (cur) setIcon(cur, false); });
+      a.addEventListener('ended', function () { if (cur) reset(cur); cur = null; });
+      a.addEventListener('timeupdate', function () {
+        if (cur && a.duration) cur.querySelector('.t-bar i').style.width = (a.currentTime / a.duration * 100) + '%';
+      });
     }
-
     $('gate-form').addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = $('btn'), msg = $('msg'), email = $('em').value.trim();
