@@ -123,6 +123,14 @@ export default {
       return renderReleasesGrid(assetResponse, url.origin, env);
     }
 
+    // Members-only files (Modern Kumaon poster, tracklist, audio snippets).
+    // wrangler.toml sends /assets/protected/* here first. They are only served
+    // to a browser holding the signed unlock cookie that /subscribe sets, so
+    // the direct file URLs are useless on their own.
+    if (url.pathname.indexOf('/assets/protected/') === 0) {
+      return handleProtectedAsset(request, env);
+    }
+
     // Anything else: serve the static website files as normal.
     return env.ASSETS.fetch(request);
   },
@@ -892,6 +900,63 @@ function jsonResponse(obj, status) {
   });
 }
 
+// ---------- Members-only (email-unlocked) files ----------
+//
+// /subscribe sets an HttpOnly cookie whose value is an HMAC of a fixed string,
+// keyed with a server secret (UNLOCK_SECRET, falling back to BREVO_API_KEY).
+// It can't be forged without the secret. /assets/protected/* is only served
+// when the cookie matches.
+
+const UNLOCK_COOKIE = 'aat_unlock';
+
+async function unlockToken(env) {
+  const secret = env.UNLOCK_SECRET || env.BREVO_API_KEY || '';
+  if (!secret) return null;
+  const key = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('artisttaan-unlock-v1'));
+  return Array.from(new Uint8Array(sig)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+}
+
+async function withUnlockCookie(response, env) {
+  const token = await unlockToken(env);
+  if (token) {
+    response.headers.append(
+      'Set-Cookie',
+      UNLOCK_COOKIE + '=' + token + '; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax'
+    );
+  }
+  return response;
+}
+
+function timingSafeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function handleProtectedAsset(request, env) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response('Method not allowed', { status: 405 });
+  }
+  const token = await unlockToken(env);
+  const cookieHeader = request.headers.get('Cookie') || '';
+  const m = cookieHeader.match(new RegExp('(?:^|;\\s*)' + UNLOCK_COOKIE + '=([0-9a-f]+)'));
+  if (!token || !m || !timingSafeEqual(m[1], token)) {
+    return new Response('Enter your email to unlock this content.', {
+      status: 403,
+      headers: { 'content-type': 'text/plain; charset=utf-8', 'Cache-Control': 'private, no-store' },
+    });
+  }
+  const assetResponse = await env.ASSETS.fetch(request);
+  const out = new Response(assetResponse.body, assetResponse);
+  out.headers.set('Cache-Control', 'private, no-store');
+  out.headers.set('X-Robots-Tag', 'noindex');
+  return out;
+}
+
 // ---------- Newsletter signup ----------
 
 async function handleSubscribe(request, env) {
@@ -936,13 +1001,13 @@ async function handleSubscribe(request, env) {
     });
 
     if (response.ok) {
-      return jsonResponse({ success: true });
+      return withUnlockCookie(jsonResponse({ success: true }), env);
     }
 
     const errorData = await response.json().catch(function () { return {}; });
 
     if (errorData.code === 'duplicate_parameter') {
-      return jsonResponse({ success: true, alreadySubscribed: true });
+      return withUnlockCookie(jsonResponse({ success: true, alreadySubscribed: true }), env);
     }
 
     console.error('Brevo contacts API error:', response.status, errorData);
