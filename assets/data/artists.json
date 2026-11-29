@@ -2493,7 +2493,7 @@
   "upcoming": [
     {
       "artist": "Shrey",
-      "status": "Coming Soon",
+      "status": "Special Preview",
       "imageAspect": "square",
       "snippets": [
         {
@@ -2509,7 +2509,8 @@
       "type": "Mixtape",
       "id": "shrey-modern-kumaon",
       "image": "assets/images/upcoming/shrey-modern-kumaon.jpg",
-      "description": "Shrey's most personal project yet — a mixtape rooted in the sounds and stories of Kumaon, reimagined for right now."
+      "description": "Shrey's most personal project yet — a mixtape rooted in the sounds and stories of Kumaon, reimagined for right now. Exclusive poster & tracklist preview available now.",
+      "page": "/upcoming/modern-kumaon/"
     }
   ],
   "settings": {
