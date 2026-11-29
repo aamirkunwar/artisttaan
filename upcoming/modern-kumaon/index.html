@@ -67,14 +67,58 @@
     .note{font-size:.78rem;color:rgba(255,255,255,.5);margin-top:.7rem}
     .msg{font-size:.85rem;margin-top:.6rem;color:#ff7b6b}
     .ok{color:#5fe0a0;font-weight:600;font-size:.85rem;margin-bottom:1rem}
-    .hidden{display:none}
+    .hidden{display:none !important}
     .back{display:inline-block;margin-top:2rem;font-size:.875rem;color:rgba(255,255,255,.6)}
     .back:hover{color:#fff}
     footer{border-top:1px solid rgba(255,255,255,.08);padding:2.5rem 1.5rem;text-align:center;color:rgba(255,255,255,.45);font-size:.8rem}
     footer img{height:2rem;margin:0 auto 1rem}
+    /* gate */
+    .gate-screen{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:1.5rem;overflow:hidden}
+    .gate-bg{position:absolute;inset:-40px;background:url(/assets/images/upcoming/shrey-modern-kumaon.jpg) center/cover;filter:blur(28px) brightness(.45);transform:scale(1.1)}
+    .gate-card{position:relative;width:100%;max-width:26rem;background:rgba(11,16,38,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:2rem 1.5rem;text-align:center}
+    .gate-card h1{font-size:2.25rem;margin:.5rem 0 .75rem}
+    .gate-card .lead{font-size:.9375rem;margin:0 auto 1.25rem}
+    .gate-card .gate-row{flex-direction:column}
+    @media(min-width:420px){.gate-card .gate-row{flex-direction:row}}
+    /* playlist */
+    .pl-now{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+    .pl-btn{width:2.75rem;height:2.75rem;border-radius:9999px;border:0;background:var(--gold);color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+    .pl-btn.sm{background:rgba(255,255,255,.1);color:#fff;width:2.25rem;height:2.25rem}
+    .pl-btn svg{width:1.1rem;height:1.1rem;fill:currentColor}
+    .pl-title{font-weight:700;flex:1;min-width:0}
+    .pl-sub{display:block;font-size:.75rem;font-weight:500;color:rgba(255,255,255,.5)}
+    .pl-bar{height:4px;background:rgba(255,255,255,.15);border-radius:4px;cursor:pointer;margin-bottom:.4rem;overflow:hidden}
+    .pl-bar i{display:block;height:100%;width:0;background:var(--gold)}
+    .pl-time{display:flex;justify-content:space-between;font-size:.72rem;color:rgba(255,255,255,.5);margin-bottom:1rem}
+    .pl-list{list-style:none;border-top:1px solid rgba(255,255,255,.1)}
+    .pl-list li{display:flex;align-items:center;gap:.8rem;padding:.8rem .25rem;border-bottom:1px solid rgba(255,255,255,.1);cursor:pointer}
+    .pl-list li:hover{background:rgba(255,255,255,.04)}
+    .pl-list li.on{color:var(--gold)}
+    .pl-list .n{font-size:.75rem;font-weight:700;min-width:1.5rem;color:var(--gold)}
+    /* image protection */
+    body{-webkit-touch-callout:none}
+    .prot{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:auto}
+    .poster,.tracklist-img{position:relative}
+    .poster::after,.tracklist-img::after{content:"";position:absolute;inset:0}
   </style>
 </head>
 <body>
+  <div id="gate" class="gate-screen hidden">
+    <div class="gate-bg"></div>
+    <div class="gate-card">
+      <p class="kicker">Special Preview · Shrey</p>
+      <h1>Modern <span>Kumaon</span></h1>
+      <p class="lead">Enter your email to open the exclusive preview — poster, tracklist and first-listen snippets.</p>
+      <form id="gate-form" novalidate>
+        <p style="display:none" aria-hidden="true"><label>Do not fill this in: <input type="text" id="bot" tabindex="-1" autocomplete="off"></label></p>
+        <div class="gate-row"><input type="email" id="em" required placeholder="you@example.com" aria-label="Email address"><button type="submit" id="btn">Unlock</button></div>
+        <p class="note">No spam, unsubscribe anytime.</p>
+        <p class="msg hidden" id="msg"></p>
+      </form>
+      <a href="/upcoming/" class="back" style="margin-top:1.25rem">← Back to Upcoming</a>
+    </div>
+  </div>
+  <div id="content" class="hidden">
   <nav>
     <div class="nav-in">
       <a href="/"><img src="/assets/images/logo/logo-white.png" alt="ARTISTTAAN" /></a>
@@ -102,7 +146,7 @@
         </div>
       </div>
       <div class="poster">
-        <img src="/assets/images/upcoming/modern-kumaon-poster.jpg" alt="Modern Kumaon — official poster" />
+        <canvas class="prot" data-src="/assets/protected/modern-kumaon-poster.jpg" role="img" aria-label="Modern Kumaon — official poster"></canvas>
       </div>
     </div>
   </header>
@@ -110,7 +154,7 @@
   <section>
     <div class="wrap two">
       <div class="tracklist-img">
-        <img src="/assets/images/upcoming/modern-kumaon-tracklist.jpg" alt="Modern Kumaon tracklist artwork" loading="lazy" />
+        <canvas class="prot" data-src="/assets/protected/modern-kumaon-tracklist.jpg" role="img" aria-label="Modern Kumaon tracklist artwork"></canvas>
       </div>
       <div>
         <h2>Tracklist</h2>
@@ -129,11 +173,23 @@
 
   <section style="padding-top:0">
     <div class="wrap" style="max-width:640px">
-      <h2>Exclusive snippets</h2>
-      <div class="snip" id="snip"></div>
+      <h2>Listen</h2>
+      <div class="snip">
+        <div class="pl-now">
+          <button class="pl-btn sm" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12L18 6v12z"/></svg></button>
+          <button class="pl-btn" id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="play-ic"><path d="M8 5v14l11-7z"/></svg></button>
+          <button class="pl-btn sm" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></svg></button>
+          <div class="pl-title"><span id="now">—</span><span class="pl-sub">Modern Kumaon · Snippet</span></div>
+        </div>
+        <div class="pl-bar" id="bar"><i id="fill"></i></div>
+        <div class="pl-time"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+        <ul class="pl-list" id="list"></ul>
+        <audio id="audio" preload="none"></audio>
+      </div>
       <a href="/upcoming/" class="back">← Back to Upcoming</a>
     </div>
   </section>
+  </div>
 
   <footer>
     <img src="/assets/images/logo/logo-white.png" alt="ARTISTTAAN" />
@@ -141,54 +197,105 @@
   </footer>
 
   <script>
-    var SNIPPETS = [
-      { title: 'Gham Paani', audio: '/assets/audio/shrey-modern-kumaon-gham-pani.mp3' },
-      { title: 'Popstar ft. Tarun', audio: '/assets/audio/popstar_owggdwrw.mp3' }
+    var TRACKS = [
+      { title: 'Gham Paani', src: '/assets/protected/shrey-modern-kumaon-gham-pani.mp3' },
+      { title: 'Popstar ft. Tarun', src: '/assets/protected/popstar_owggdwrw.mp3' }
     ];
-    var box = document.getElementById('snip');
+    function unlocked() { try { return localStorage.getItem('nlSubscribed') === '1'; } catch (e) { return false; } }
+    var $ = function (id) { return document.getElementById(id); };
 
-    function unlocked() {
-      try { return localStorage.getItem('nlSubscribed') === '1'; } catch (e) { return false; }
+    function showGate() {
+      try { localStorage.removeItem('nlSubscribed'); } catch (e) {}
+      $('content').classList.add('hidden');
+      $('gate').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
-    function esc(s){ return String(s).replace(/[&<>"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-
-    function renderUnlocked() {
-      box.innerHTML = '<p class="ok">Unlocked — enjoy the first listen.</p>' + SNIPPETS.map(function (s) {
-        return '<div class="snip-track"><span class="snip-title">' + esc(s.title) + '</span><audio controls preload="none" src="' + esc(s.audio) + '"></audio></div>';
-      }).join('');
+    function openPage() {
+      return drawProtected().then(function () {
+        $('gate').classList.add('hidden');
+        $('content').classList.remove('hidden');
+        document.body.style.overflow = '';
+        initPlayer();
+        return true;
+      }).catch(function () { showGate(); return false; });
     }
 
-    function renderLocked() {
-      box.innerHTML =
-        '<form id="gate" novalidate>' +
-        '<p style="display:none" aria-hidden="true"><label>Do not fill this in: <input type="text" id="bot" tabindex="-1" autocomplete="off"></label></p>' +
-        '<div class="gate-row"><input type="email" id="em" required placeholder="you@example.com" aria-label="Email address"><button type="submit" id="btn">Unlock</button></div>' +
-        '<p class="note">Enter your email to hear exclusive snippets from Modern Kumaon. No spam, unsubscribe anytime.</p>' +
-        '<p class="msg hidden" id="msg"></p></form>';
-      var form = document.getElementById('gate');
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var em = document.getElementById('em'), btn = document.getElementById('btn'), msg = document.getElementById('msg');
-        var email = em.value.trim();
-        function fail(t){ msg.textContent = t; msg.classList.remove('hidden'); btn.disabled = false; btn.textContent = 'Unlock'; }
-        if (!email) { fail('Please enter your email address.'); return; }
-        btn.disabled = true; btn.textContent = 'Unlocking...';
-        fetch('/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email, botField: document.getElementById('bot').value })
-        }).then(function (res) {
-          return res.json().catch(function(){return {};}).then(function (data) {
-            if (res.ok) {
-              try { localStorage.setItem('nlSubscribed', '1'); } catch (err) {}
-              renderUnlocked();
-            } else { fail(data.error || 'Something went wrong. Please try again.'); }
-          });
-        }).catch(function () { fail('Something went wrong. Please try again later.'); });
+    function drawProtected() {
+      return Promise.all(Array.prototype.map.call(document.querySelectorAll('canvas.prot'), function (c) {
+        return fetch(c.getAttribute('data-src'), { credentials: 'same-origin' }).then(function (r) {
+          if (!r.ok) throw new Error('locked');
+          return r.blob();
+        }).then(function (blob) { return createImageBitmap(blob); }).then(function (im) {
+          var w = Math.min(im.width, 1100), h = Math.round(im.height * w / im.width);
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(im, 0, 0, w, h);
+        });
+      }));
+    }
+    ['contextmenu', 'dragstart', 'selectstart'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        if (e.target && e.target.closest && e.target.closest('.poster, .tracklist-img, canvas, .gate-bg')) e.preventDefault();
       });
+    });
+
+    var PLAY = 'M8 5v14l11-7z', PAUSE = 'M6 5h4v14H6zM14 5h4v14h-4z';
+    var playerReady = false;
+    function initPlayer() {
+      if (playerReady) return; playerReady = true;
+      var a = $('audio'), idx = 0;
+      var list = $('list');
+      list.innerHTML = TRACKS.map(function (t, i) {
+        return '<li data-i="' + i + '"><span class="n">' + String(i + 1).padStart(2, '0') + '</span><span>' + t.title + '</span></li>';
+      }).join('');
+      function fmt(x) { if (!isFinite(x)) return '0:00'; var m = Math.floor(x / 60), s = Math.floor(x % 60); return m + ':' + String(s).padStart(2, '0'); }
+      function load(i, play) {
+        idx = (i + TRACKS.length) % TRACKS.length;
+        a.src = TRACKS[idx].src; $('now').textContent = TRACKS[idx].title;
+        Array.prototype.forEach.call(list.children, function (li, n) { li.classList.toggle('on', n === idx); });
+        $('fill').style.width = '0'; $('cur').textContent = '0:00'; $('dur').textContent = '0:00';
+        if (play) a.play().catch(function () {});
+      }
+      load(0, false);
+      $('play').onclick = function () { a.paused ? a.play().catch(function () {}) : a.pause(); };
+      $('next').onclick = function () { load(idx + 1, true); };
+      $('prev').onclick = function () { load(idx - 1, true); };
+      list.onclick = function (e) { var li = e.target.closest('li'); if (li) load(+li.dataset.i, true); };
+      a.addEventListener('play', function () { $('play-ic').firstElementChild.setAttribute('d', PAUSE); });
+      a.addEventListener('pause', function () { $('play-ic').firstElementChild.setAttribute('d', PLAY); });
+      a.addEventListener('ended', function () { load(idx + 1, idx + 1 < TRACKS.length); });
+      a.addEventListener('loadedmetadata', function () { $('dur').textContent = fmt(a.duration); });
+      a.addEventListener('timeupdate', function () {
+        $('cur').textContent = fmt(a.currentTime);
+        $('fill').style.width = (a.duration ? a.currentTime / a.duration * 100 : 0) + '%';
+      });
+      $('bar').onclick = function (e) {
+        var r = this.getBoundingClientRect();
+        if (a.duration) a.currentTime = (e.clientX - r.left) / r.width * a.duration;
+      };
     }
 
-    unlocked() ? renderUnlocked() : renderLocked();
+    $('gate-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = $('btn'), msg = $('msg'), email = $('em').value.trim();
+      function fail(t) { msg.textContent = t; msg.classList.remove('hidden'); btn.disabled = false; btn.textContent = 'Unlock'; }
+      if (!email) { fail('Please enter your email address.'); return; }
+      btn.disabled = true; btn.textContent = 'Unlocking...';
+      fetch('/subscribe', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, botField: $('bot').value })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok) { fail(data.error || 'Something went wrong. Please try again.'); return; }
+          try { localStorage.setItem('nlSubscribed', '1'); } catch (err) {}
+          return openPage().then(function (ok) { if (!ok) fail('Could not unlock right now. Please try again.'); });
+        });
+      }).catch(function () { fail('Something went wrong. Please try again later.'); });
+    });
+
+    // Returning visitor: the cookie decides, not localStorage.
+    if (unlocked()) openPage(); else showGate();
   </script>
 </body>
 </html>
