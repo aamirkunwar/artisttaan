@@ -114,6 +114,7 @@
         <a href="../about/" class="text-base font-medium text-secondary hover:text-primary">About</a>
         <a href="../artists/" class="text-base font-medium text-secondary hover:text-primary">Artists</a>
         <a href="../production/" class="text-base font-medium text-secondary hover:text-primary">Production</a>
+        <a href="../upcoming/" class="text-base font-medium text-primary">Upcoming</a>
         <a href="../releases/" class="text-base font-medium text-secondary hover:text-primary">Releases</a>
         <a href="../videos/" class="text-base font-medium text-secondary hover:text-primary">Videos</a>
         <a href="../culture/" class="text-base font-medium text-secondary hover:text-primary">Culture</a>
@@ -183,9 +184,11 @@
           const releaseTime = item.release_date ? new Date(item.release_date).getTime() : null;
           const isLocked = releaseTime && releaseTime > Date.now();
           const releaseLabel = item.release_date ? formatReleaseDate(item.release_date) : '';
-          return `
-          <article class="upcoming-card">
-            <div class="upcoming-media ${item.imageAspect === 'square' ? 'aspect-square' : 'aspect-[3/4]'} ${isLocked ? 'is-locked' : ''}">
+          const pageHref = item.page || null;
+          const titleHtml = pageHref
+            ? `<a href="${pageHref}" class="hover:underline"><h2 class="text-xl font-black tracking-tight">${item.title}</h2></a>`
+            : `<h2 class="text-xl font-black tracking-tight">${item.title}</h2>`;
+          const mediaInner = `
               <img src="${assetPath(item.image)}" alt="${item.title} — ${item.artist}" loading="lazy" style="object-position: ${item.imagePosition || 'center'};" />
               <span class="type-badge">${item.type}</span>
               ${item.status ? `<span class="status-badge">${item.status}</span>` : ''}
@@ -198,13 +201,18 @@
                   <span class="countdown-unit"><span class="countdown-value" data-unit="minutes">--</span><span class="countdown-unit-label">Min</span></span>
                   <span class="countdown-unit"><span class="countdown-value" data-unit="seconds">--</span><span class="countdown-unit-label">Sec</span></span>
                 </div>
-              </div>` : ''}
+              </div>` : ''}`;
+          return `
+          <article class="upcoming-card">
+            <div class="upcoming-media ${item.imageAspect === 'square' ? 'aspect-square' : 'aspect-[3/4]'} ${isLocked ? 'is-locked' : ''}">
+              ${pageHref ? `<a href="${pageHref}" class="block w-full h-full">${mediaInner}</a>` : mediaInner}
             </div>
             <div class="mt-5">
-              <h2 class="text-xl font-black tracking-tight">${item.title}</h2>
+              ${titleHtml}
               <p class="text-caption mt-1">${item.artist}</p>
               ${releaseLabel ? `<p class="release-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Releasing ${releaseLabel}</p>` : ''}
               ${item.description ? `<p class="text-body mt-3">${item.description}</p>` : ''}
+              ${pageHref ? `<p class="mt-3"><a href="${pageHref}" class="inline-flex items-center gap-1.5 text-sm font-semibold underline underline-offset-4 hover:opacity-70">Open exclusive preview →</a></p>` : ''}
               ${(item.snippets && item.snippets.length) ? renderSnippetBox(item, idx) : ''}
             </div>
           </article>
