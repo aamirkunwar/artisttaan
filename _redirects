@@ -8,6 +8,11 @@
 /release/kaanch-ki-tarah-2      /release/kaanch-ki-tarah/  301
 /release/kaanch-ki-tarah-2/     /release/kaanch-ki-tarah/  301
 
+# Modern Kumaon is out: old preview page now goes to the release page
+/upcoming/modern-kumaon        /release/modern-kumaon/  301
+/upcoming/modern-kumaon/       /release/modern-kumaon/  301
+
 # NOTE: no "200" rewrite rules here on purpose. Cloudflare Workers static
 # assets does not support them and fails the build. /artist/<slug> and
 # /release/<slug> are served by the Worker (src/index.js) instead.
+
