@@ -625,12 +625,16 @@
         list.sort((a, b) => {
           const dy = (parseInt(a.year, 10) || 0) - (parseInt(b.year, 10) || 0);
           if (dy) return dy;
+          const dd = String(a.release_date || '').localeCompare(String(b.release_date || ''));
+          if (dd) return dd;
           return String(a.title).localeCompare(String(b.title));
         });
       } else {
         list.sort((a, b) => {
           const dy = (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0);
           if (dy) return dy;
+          const dd = String(b.release_date || '').localeCompare(String(a.release_date || ''));
+          if (dd) return dd;
           return String(a.title).localeCompare(String(b.title));
         });
       }
@@ -734,6 +738,8 @@
           var ya = parseInt(a.year, 10) || 0;
           var yb = parseInt(b.year, 10) || 0;
           if (yb !== ya) return yb - ya;
+          var dd = String(b.release_date || '').localeCompare(String(a.release_date || ''));
+          if (dd) return dd;
           return String(a.title || '').localeCompare(String(b.title || ''));
         });
       } catch (e) {
