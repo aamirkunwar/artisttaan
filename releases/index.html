@@ -375,6 +375,8 @@ function filterReleases(){
     list.sort((a,b)=>{
       const dy=(parseInt(a.year,10)||0)-(parseInt(b.year,10)||0);
       if(dy) return dy;
+      const dd=String(a.release_date||'').localeCompare(String(b.release_date||''));
+      if(dd) return dd;
       return String(a.title).localeCompare(String(b.title));
     });
   } else {
@@ -382,6 +384,8 @@ function filterReleases(){
     list.sort((a,b)=>{
       const dy=(parseInt(b.year,10)||0)-(parseInt(a.year,10)||0);
       if(dy) return dy;
+      const dd=String(b.release_date||'').localeCompare(String(a.release_date||''));
+      if(dd) return dd;
       return String(a.title).localeCompare(String(b.title));
     });
   }
@@ -459,7 +463,13 @@ async function init(){
     // Light index only — full credits/tracks load on individual release pages
     const res=await fetch('../assets/data/releases-index.json');
     const data=await res.json();
-    releases=data.releases||[];
+    releases=(data.releases||[]).slice().sort((a,b)=>{
+      const dy=(parseInt(b.year,10)||0)-(parseInt(a.year,10)||0);
+      if(dy) return dy;
+      const dd=String(b.release_date||'').localeCompare(String(a.release_date||''));
+      if(dd) return dd;
+      return String(a.title).localeCompare(String(b.title));
+    });
   }catch(e){
     console.error('Failed to load releases index:',e);
     releases=[];
