@@ -257,7 +257,8 @@ function buildReleasesIndex(releases) {
       // The CMS select saves "true"/"false" as text; always emit a real boolean.
       external: r.external === true || r.external === 1 || r.external === 'true',
       host_artist: r.host_artist || null,
-      spotify_url: r.spotify_url || ''
+      spotify_url: r.spotify_url || '',
+      release_date: r.release_date ? String(r.release_date) : ''
     });
   });
   // Newest year first, then A-Z -- the same order the lists were built in.
@@ -265,6 +266,8 @@ function buildReleasesIndex(releases) {
     const ya = parseInt(a.year, 10) || 0;
     const yb = parseInt(b.year, 10) || 0;
     if (yb !== ya) return yb - ya;
+    const dd = String(b.release_date || '').localeCompare(String(a.release_date || ''));
+    if (dd) return dd;
     const ta = String(a.title).toLowerCase();
     const tb = String(b.title).toLowerCase();
     return ta < tb ? -1 : ta > tb ? 1 : 0;
