@@ -1,6 +1,20 @@
 {
   "releases": [
     {
+      "slug": "modern-kumaon",
+      "title": "Modern Kumaon",
+      "artist": "Shrey",
+      "artist_id": "shrey",
+      "year": "2026",
+      "type": "Album",
+      "cover": "assets/images/modern-kumaon.jpg",
+      "label": "ARTISTTAAN",
+      "external": false,
+      "host_artist": null,
+      "spotify_url": "https://open.spotify.com/album/4Kb5lfTEnRfaZAIPQ90BYH",
+      "release_date": "2026-12-11"
+    },
+    {
       "slug": "chela",
       "title": "Chela",
       "artist": "Slay",
