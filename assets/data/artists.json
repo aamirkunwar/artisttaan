@@ -360,47 +360,15 @@
       "year": "2026"
     },
     {
-      "title": "Modern Kumaon",
-      "artist": "Shrey",
-      "artist_id": "shrey",
       "artist_ids": [
         "shrey"
       ],
-      "year": "2026",
-      "type": "Album",
-      "label": "ARTISTTAAN",
-      "external": false,
-      "cover": "assets/images/modern-kumaon-cover.jpg",
-      "spotify_url": "https://open.spotify.com/album/4Kb5lfTEnRfaZAIPQ90BYH",
-      "spotify_embed": "https://open.spotify.com/embed/album/4Kb5lfTEnRfaZAIPQ90BYH",
       "streaming": {
         "spotify": "https://open.spotify.com/album/4Kb5lfTEnRfaZAIPQ90BYH",
         "spotify_embed": "https://open.spotify.com/embed/album/4Kb5lfTEnRfaZAIPQ90BYH"
       },
-      "genres": [
-        "Hip-Hop",
-        "Modern Kumaon"
-      ],
-      "slug": "modern-kumaon",
-      "description": "Modern Kumaon is Shrey's most personal project yet — a 7-track album rooted in the sounds and stories of Kumaon, reimagined for right now. Features Tarun, Jai, Ecstasy, Faraz and Slay, with production from Young Charsi, Jai, Ecstasy, Faraz and B3nzu. Includes Labra Chori, Popstar, Oo Suwa, Kay Ko Che, Cheli Please, Gham Paani and Madhuli.",
-      "credits": [
-        {
-          "role": "Artist",
-          "name": "Shrey"
-        },
-        {
-          "role": "Producer",
-          "name": "Young Charsi, Jai, Ecstasy, Faraz, B3nzu"
-        },
-        {
-          "role": "Featured",
-          "name": "Tarun, Jai, Ecstasy, Faraz, Slay"
-        },
-        {
-          "role": "Label",
-          "name": "ARTISTTAAN"
-        }
-      ],
+      "release_date": "2026-12-11",
+      "artist": "Shrey",
       "tracks": [
         {
           "track_number": 1,
@@ -493,7 +461,40 @@
           ]
         }
       ],
-      "release_date": "2026-12-11"
+      "spotify_url": "https://open.spotify.com/album/4Kb5lfTEnRfaZAIPQ90BYH",
+      "slug": "modern-kumaon",
+      "external": false,
+      "apple_music_url": "https://music.apple.com/in/album/modern-kumaon/6844549328?ls",
+      "genres": [
+        "Hip-Hop",
+        "Modern Kumaon"
+      ],
+      "artist_id": "shrey",
+      "spotify_embed": "https://open.spotify.com/embed/album/4Kb5lfTEnRfaZAIPQ90BYH",
+      "label": "ARTISTTAAN",
+      "cover": "assets/images/modern-kumaon-cover.jpg",
+      "title": "Modern Kumaon",
+      "credits": [
+        {
+          "role": "Artist",
+          "name": "Shrey"
+        },
+        {
+          "role": "Producer",
+          "name": "Young Charsi, Jai, Ecstasy, Faraz, B3nzu"
+        },
+        {
+          "role": "Featured",
+          "name": "Tarun, Jai, Ecstasy, Faraz, Slay"
+        },
+        {
+          "role": "Label",
+          "name": "ARTISTTAAN"
+        }
+      ],
+      "type": "Album",
+      "description": "Modern Kumaon is Shrey's most personal project yet — a 7-track album rooted in the sounds and stories of Kumaon, reimagined for right now. Features Tarun, Jai, Ecstasy, Faraz and Slay, with production from Young Charsi, Jai, Ecstasy, Faraz and B3nzu. Includes Labra Chori, Popstar, Oo Suwa, Kay Ko Che, Cheli Please, Gham Paani and Madhuli.",
+      "year": "2026"
     },
     {
       "artist_ids": [
